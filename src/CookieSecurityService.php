@@ -75,14 +75,14 @@ final readonly class CookieSecurityService implements CookieSecurityServiceInter
     private function parse(string $header): ?array
     {
         $parts = \array_map(trim(...), \explode(separator: ';', string: $header));
-        $firstPart = $parts[0] ?? '';
+        $firstPart = $parts[0];
 
         if ($firstPart === '') {
             return null;
         }
 
         $nameValue = \explode(separator: '=', string: $firstPart, limit: 2);
-        $name = $nameValue[0] ?? '';
+        $name = $nameValue[0];
 
         if ($name === '') {
             return null;
