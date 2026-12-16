@@ -100,10 +100,12 @@ final readonly class SitemapService implements SitemapServiceInterface
             return null;
         }
 
+        /** @var array<string, string>|false $namespaces */
         $namespaces = $xml->getDocNamespaces(recursive: true);
+        $defaultNamespace = $namespaces[''] ?? null;
 
-        if (isset($namespaces['']) && \is_string($namespaces[''])) {
-            $xml->registerXPathNamespace(prefix: 'sm', namespace: $namespaces['']);
+        if (\is_string($defaultNamespace)) {
+            $xml->registerXPathNamespace(prefix: 'sm', namespace: $defaultNamespace);
             /** @var list<\SimpleXMLElement>|false $namespacedMatches */
             $namespacedMatches = $xml->xpath('//sm:url');
 
