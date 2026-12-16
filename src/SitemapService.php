@@ -102,7 +102,7 @@ final readonly class SitemapService implements SitemapServiceInterface
 
         $namespaces = $xml->getDocNamespaces(recursive: true);
 
-        if (isset($namespaces['']) && \is_string($namespaces[''])) {
+        if (isset($namespaces[''])) {
             $xml->registerXPathNamespace(prefix: 'sm', namespace: $namespaces['']);
             /** @var list<\SimpleXMLElement>|false $namespacedMatches */
             $namespacedMatches = $xml->xpath('//sm:url');
