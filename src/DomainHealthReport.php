@@ -265,9 +265,13 @@ final readonly class DomainHealthReport implements JsonSerializable
         ];
     }
 
-    private function serialize(?Result $slot): mixed
+    private function serialize(mixed $slot): mixed
     {
-        return $slot?->unwrapOr(default: $slot->error());
+        if ($slot instanceof Result) {
+            return $slot->isOk() ? $slot->value() : $slot->error();
+        }
+
+        return null;
     }
 
     private function failed(CheckName $check, mixed $error): CheckResult
