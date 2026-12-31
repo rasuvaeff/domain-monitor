@@ -19,6 +19,12 @@ store the results in `DomainHealthReport`.
 2. **No suppressions.** No `@psalm-suppress`, no baseline. Fix the root cause.
 3. **Normalize and validate every host/URL input** through `HostNormalizer`; reject empty/invalid input with `InvalidArgumentException`.
 4. **Preserve the public contract.** Update README + tests with any API change.
+- **CI steps live in [`rasuvaeff/ci`](https://github.com/rasuvaeff/ci).** The
+  workflows here keep the jobs, their names and the PHP matrix, and call
+  `rasuvaeff/ci/<action>@v1`. Fix a step there, not here. Job names are
+  required checks and `release.yml` looks them up: do not rename them. Any
+  other `uses:` must reference a 40-char commit SHA with a `# vN` comment.
+  Verify with `zizmor --persona=auditor .github/`.
 
 ## Commands
 
